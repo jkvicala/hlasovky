@@ -1,5 +1,7 @@
 # Hlasovky
 
+**Appka: https://jkvicala.github.io/hlasovky/**
+
 Malá webová appka do mobilu: pošleš jí hlasovku, vrátí text. Whisper běží přímo v prohlížeči telefonu, nahrávky nikam neodcházejí. Stahuje se jen model (poprvé, 80 nebo 250 MB).
 
 - **Android:** otevřít v Chromu, v nabídce dát Přidat na plochu. Pak jde hlasovku z WhatsAppu poslat přes Sdílet → Hlasovky.
@@ -12,8 +14,10 @@ Malá webová appka do mobilu: pošleš jí hlasovku, vrátí text. Whisper bě�
 npm install
 npm run dev
 npm test
-npm run build   # výsledek v dist/, stačí nahrát na libovolný web s HTTPS
+npm run build   # výsledek v dist/
 ```
+
+Po každém pushi do `main` se appka sama nasadí na GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Kde co je
 

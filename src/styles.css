@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f7, #131716);
+  --surface: light-dark(#ffffff, #1d2322);
+  --text: light-dark(#17201e, #e8eeec);
+  --muted: light-dark(#5b6a67, #9aaba7);
+  --line: light-dark(#d9dfde, #333c3a);
+  --accent: light-dark(#0f766e, #14857b);
+  --danger: light-dark(#b42318, #f97066);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(1.25rem + env(safe-area-inset-top)) 1rem calc(2rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1rem;
+}
+
+h1 { margin: 0; font-size: 1.75rem; }
+header p, .note, .empty, .boot { margin: 0; color: var(--muted); }
+.boot { padding: 2rem 1rem; text-align: center; }
+
+.picker {
+  display: block;
+  padding: 1.1rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.picker input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.picker:focus-within { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.options { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.field { display: grid; gap: 0.25rem; font-size: 0.875rem; color: var(--muted); }
+.field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.card h2 { margin: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.card .text { margin: 0; font-size: 1.05rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.card-working .text { color: var(--muted); }
+.card-error .note { color: var(--danger); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+.actions button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions .quiet { background: transparent; border-color: var(--line); color: var(--text); font-weight: 400; }

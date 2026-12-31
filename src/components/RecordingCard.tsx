@@ -1,53 +1,60 @@
-import { useState } from 'react'
-import type { Recording } from '../hooks/recordings'
+import type { Recording, RecordingStore } from '../domain/recording'
+import type { TargetLanguage, Translator } from '../domain/translation'
+import { useAudioUrl } from '../hooks/useAudioUrl'
+import { formatAddedAt } from './format'
+import { CopyButton, DeleteButton, ShareButton } from './TextActions'
+import { TranscriptView } from './TranscriptView'
+import { VoicePlayer } from './VoicePlayer'
 
 interface Props {
   recording: Recording
+  store: RecordingStore
+  translator: Translator
+  onRetry: (id: string) => void
+  onTranslated: (id: string, target: TargetLanguage, text: string) => void
   onRemove: (id: string) => void
 }
 
-export function RecordingCard({ recording, onRemove }: Props) {
-  const { id, name, status, note, text } = recording
+export function RecordingCard({ recording, store, translator, onRetry, onTranslated, onRemove }: Props) {
+  const { id, name, status, note, percent, text, duration, peaks } = recording
+  const getUrl = useAudioUrl(store, id)
   const finished = status === 'done' || status === 'error'
 
+  const actions = (shownText: string) => (
+    <div className="actions">
+      {shownText && <CopyButton text={shownText} />}
+      {shownText && <ShareButton text={shownText} />}
+      <button type="button" onClick={() => onRetry(id)}>
+        {status === 'error' ? 'Zkusit znovu' : 'Přepsat znovu'}
+      </button>
+      <DeleteButton onDelete={() => onRemove(id)} />
+    </div>
+  )
+
   return (
-    <article className={`card card-${status}`}>
-      <h2>{name}</h2>
+    <article className="card" aria-busy={status === 'working'}>
+      <header>
+        <h2>{formatAddedAt(recording.addedAt)}</h2>
+        <span className="file">{name}</span>
+      </header>
+      {duration > 0 && <VoicePlayer duration={duration} peaks={peaks} getUrl={getUrl} />}
       {note && (
-        <p className="note" role="status">
+        <p className={status === 'error' ? 'note failed' : 'note'} role="status">
           {note}
-          {status === 'working' && '…'}
         </p>
       )}
-      {text && <p className="text">{text}</p>}
-      {finished && (
-        <div className="actions">
-          {text && <CopyButton text={text} />}
-          <button type="button" className="quiet" onClick={() => onRemove(id)}>
-            Odebrat
-          </button>
-        </div>
+      {percent !== null && <progress max={100} value={percent} aria-label="Stahování modelu" />}
+      {status === 'working' && text && <p className="text pending">{text}</p>}
+      {status === 'done' && text && (
+        <TranscriptView
+          recording={recording}
+          translator={translator}
+          onTranslated={(target, translated) => onTranslated(id, target, translated)}
+        >
+          {actions}
+        </TranscriptView>
       )}
+      {finished && !(status === 'done' && text) && actions('')}
     </article>
-  )
-}
-
-function CopyButton({ text }: { text: string }) {
-  const [label, setLabel] = useState('Kopírovat text')
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setLabel('Zkopírováno')
-    } catch {
-      setLabel('Kopírování se nepovedlo')
-    }
-    setTimeout(() => setLabel('Kopírovat text'), 2_000)
-  }
-
-  return (
-    <button type="button" onClick={copy}>
-      {label}
-    </button>
   )
 }

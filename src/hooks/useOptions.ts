@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { DEFAULT_OPTIONS, LANGUAGES, MODELS, TASKS } from '../config/options'
+import { DEFAULT_OPTIONS, LANGUAGES, MODELS } from '../config/options'
 import type { TranscriptionOptions } from '../domain/transcription'
 
 const STORAGE_KEY = 'hlasovky-options'
@@ -32,6 +32,5 @@ export function parseOptions(stored: string | null): TranscriptionOptions {
   return {
     modelId: pick(MODELS, saved.modelId, DEFAULT_OPTIONS.modelId),
     language: pick(LANGUAGES, saved.language, DEFAULT_OPTIONS.language),
-    task: pick(TASKS, saved.task, DEFAULT_OPTIONS.task),
   }
 }

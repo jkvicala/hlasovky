@@ -1,4 +1,5 @@
-import type { Task, TranscriptionOptions } from '../domain/transcription'
+import type { TranscriptionOptions } from '../domain/transcription'
+import type { TargetLanguage } from '../domain/translation'
 
 export interface Option<T> {
   value: T
@@ -20,13 +21,10 @@ export const LANGUAGES: Option<string | null>[] = [
   { value: null, label: 'Poznat automaticky' },
 ]
 
-export const TASKS: Option<Task>[] = [
-  { value: 'transcribe', label: 'Přepsat na text' },
-  { value: 'translate', label: 'Přeložit do angličtiny' },
+export const TARGET_LANGUAGES: Option<TargetLanguage>[] = [
+  { value: 'czech', label: 'Česky' },
+  { value: 'english', label: 'Anglicky' },
+  { value: 'german', label: 'Německy' },
 ]
 
-export const DEFAULT_OPTIONS: TranscriptionOptions = {
-  modelId: MODELS[0].value,
-  language: 'czech',
-  task: 'transcribe',
-}
+export const DEFAULT_OPTIONS: TranscriptionOptions = { modelId: MODELS[0].value, language: 'czech' }

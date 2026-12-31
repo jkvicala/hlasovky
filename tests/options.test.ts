@@ -11,8 +11,8 @@ describe('uložené nastavení', () => {
   })
 
   it('zachová platné hodnoty a neznámý model nahradí výchozím', () => {
-    const stored = JSON.stringify({ modelId: 'neznamy', language: null, task: 'translate' })
-    expect(parseOptions(stored)).toEqual({ ...DEFAULT_OPTIONS, language: null, task: 'translate' })
+    const stored = JSON.stringify({ modelId: 'neznamy', language: null })
+    expect(parseOptions(stored)).toEqual({ ...DEFAULT_OPTIONS, language: null })
   })
 })
 

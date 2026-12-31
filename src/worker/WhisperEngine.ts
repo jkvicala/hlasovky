@@ -1,24 +1,10 @@
-import {
-  env,
-  pipeline,
-  WhisperTextStreamer,
-  type AutomaticSpeechRecognitionPipeline,
-} from '@huggingface/transformers'
-import gpuWasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url'
-import gpuWasmModuleUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url'
-import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
-import wasmModuleUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
-import type { ProgressListener, Samples, Transcriber, TranscriptionOptions } from '../domain/transcription'
+import { pipeline, WhisperTextStreamer, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
+import type { Samples, Transcriber, TranscriptionOptions, TranscriptionProgress } from '../domain/transcription'
+import { useLocalBackend } from './backend'
 import { chooseRuntime, isGpuUsable } from './modelRuntime'
 import { splitAtPauses } from './splitAtPauses'
 
-// Výpočetní jádro se bere z appky, ne z cizího serveru. Stahuje se jen model.
-const toAbsolute = (url: string) => new URL(url, self.location.href).href
-function useLocalBackend(gpuUsable: boolean): void {
-  env.backends.onnx.wasm!.wasmPaths = gpuUsable
-    ? { wasm: toAbsolute(gpuWasmUrl), mjs: toAbsolute(gpuWasmModuleUrl) }
-    : { wasm: toAbsolute(wasmUrl), mjs: toAbsolute(wasmModuleUrl) }
-}
+type ProgressListener = (progress: TranscriptionProgress) => void
 
 /** Samotný Whisper. Drží v paměti jeden model a vymění ho, až když si uživatel vybere jiný. */
 export class WhisperEngine implements Transcriber {
@@ -38,7 +24,7 @@ export class WhisperEngine implements Transcriber {
           onProgress({ phase: 'transcribing', partialText: [...finished, current.trim()].join(' ') })
         },
       })
-      const output = await pipe(part, { language: options.language ?? undefined, task: options.task, streamer })
+      const output = await pipe(part, { language: options.language ?? undefined, task: 'transcribe', streamer })
       finished.push(output.text.trim())
     }
     return finished.filter(Boolean).join(' ')

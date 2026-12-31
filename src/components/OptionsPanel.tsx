@@ -1,4 +1,4 @@
-import { LANGUAGES, MODELS, TASKS } from '../config/options'
+import { LANGUAGES, MODELS } from '../config/options'
 import type { TranscriptionOptions } from '../domain/transcription'
 import { SelectField } from './SelectField'
 
@@ -16,7 +16,6 @@ export function OptionsPanel({ options, onChange }: Props) {
         value={options.language}
         onChange={(language) => onChange({ language })}
       />
-      <SelectField label="Co s ní" options={TASKS} value={options.task} onChange={(task) => onChange({ task })} />
       <SelectField
         label="Model"
         options={MODELS}

@@ -2,7 +2,7 @@
 
 **Appka: https://jkvicala.github.io/hlasovky/**
 
-Malá webová appka do mobilu: pošleš jí hlasovku, vrátí text. Whisper běží přímo v prohlížeči telefonu, nahrávky nikam neodcházejí. Stahuje se jen model (poprvé, 80 nebo 250 MB).
+Malá webová appka do mobilu: pošleš jí hlasovku, vrátí text. Whisper běží přímo v prohlížeči telefonu, nahrávky nikam neodcházejí. Stahuje se jen model (poprvé, asi 600 MB, úsporný 250 MB).
 
 - **Android:** otevřít v Chromu, v nabídce dát Přidat na plochu. Pak jde hlasovku z WhatsAppu poslat přes Sdílet → Hlasovky.
 - **iPhone:** hlasovku uložit do Souborů a v appce ji vybrat. Sdílení přímo do webové appky iOS neumí.

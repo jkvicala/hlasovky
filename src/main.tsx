@@ -14,5 +14,8 @@ const services: Services = {
   inbox: new CacheSharedInbox(),
 }
 
+// Prosba, aby telefon stažený model nemazal, když mu dochází místo.
+void navigator.storage?.persist?.()
+
 const reloading = import.meta.env.PROD && (await setupServiceWorker('./sw.js'))
 if (!reloading) createRoot(document.getElementById('root')!).render(<App services={services} />)

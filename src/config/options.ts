@@ -6,8 +6,8 @@ export interface Option<T> {
 }
 
 export const MODELS: Option<string>[] = [
-  { value: 'onnx-community/whisper-small', label: 'Přesnější (stáhne 250 MB)' },
-  { value: 'onnx-community/whisper-base', label: 'Rychlejší (stáhne 80 MB)' },
+  { value: 'onnx-community/whisper-large-v3-turbo', label: 'Přesný (stáhne asi 600 MB)' },
+  { value: 'onnx-community/whisper-small', label: 'Úsporný, víc chyb (250 MB)' },
 ]
 
 export const LANGUAGES: Option<string | null>[] = [
